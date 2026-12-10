@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funis dos experts</title>
+<meta name="claude:search" content="Resumo das estratégias de funil de cinco experts de marketing digital entrevistados no podcast Segredos da Escala, com um fluxograma desenhado para cada um. Traz uma matriz comparando as peças de funil de cada expert, uma tabela de divergências e um capítulo ligando as ideias à operação do Clube do Valor. Formato de relatório editorial em azul e branco, com glossário de termos de tráfego e VSL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE work: relatório de estudo para a equipe, denso e calmo
+   IDEA um caderno de funil, como o quadro branco de um coprodutor passado a limpo na identidade do Clube do Valor
+   PICTURE a matriz expert × peça de funil no topo; um fluxograma desenhado por expert
+   COLOUR branco, tinta #141518, azul da marca #1C55B1 marcando onde o dinheiro entra; noite #101114
+   TYPE Inter Tight (títulos) + Inter (texto), como os carrosséis CAN
+   LAYOUT título e conclusão em cima, matriz larga embaixo; seções em coluna larga com fluxo cheio e duas colunas de texto */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101114);--bg2:light-dark(#f3f3f5,#17181c);--ink:light-dark(#141518,#ecedef);--ink2:light-dark(#3e4148,#c3c5cc);--ink3:light-dark(#62656d,#9a9ca4);--line:light-dark(#d6d7db,#2e3036);--acc:light-dark(#1c55b1,#7aa5ef);--on:light-dark(#ffffff,#0b1222);--soft:light-dark(#e8eefa,#1a2236)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Inter Tight",Inter,Arial,sans-serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:800;max-width:20ch}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:700;margin-bottom:10px}
+h3{font-size:19px;font-weight:700;margin:22px 0 8px}
+p{margin:0 0 12px}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--ink2);max-width:68ch;margin-top:16px}
+.meta{color:var(--ink3);font-size:14px;margin:0 0 18px}
+.top{border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.nav .in{max-width:1240px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;color:var(--ink2);text-decoration:none;font-size:14px;font-weight:600;padding:12px 10px;border-bottom:2px solid transparent}
+.nav a:hover,.nav a:focus-visible{color:var(--acc);border-color:var(--acc);outline:none}
+@media(max-width:899px){.nav{position:static}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--ink3);font-size:13px}
+.mx{min-width:980px}
+.mx th:first-child,.mx td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
+.mx td{font-size:13px;line-height:1.35;color:var(--ink2)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--acc);margin-right:6px;vertical-align:1px}
+.no{color:var(--line);font-size:18px}
+.key{display:flex;flex-wrap:wrap;gap:8px 24px;margin:14px 0 0;color:var(--ink3);font-size:13px}
+.key i{display:inline-block;width:22px;height:13px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1.5px solid var(--ink3)}
+.key i.m{background:var(--acc);border-color:var(--acc)}
+.key i.p{border-style:dashed}
+.common{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px 28px;margin-top:14px}
+.common div{border-top:2px solid var(--acc);padding-top:10px}
+.common b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:17px;margin-bottom:4px}
+.common span{color:var(--ink2);font-size:15px}
+section.ex:nth-of-type(even){background:var(--bg2)}
+figure{margin:20px 0 8px}
+.flow{overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px}
+.flow svg{display:block;width:max(900px,100%);height:auto;color:var(--ink)}
+figcaption{color:var(--ink3);font-size:14px;margin-top:8px;max-width:80ch}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:10px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+ol.st{margin:0;padding-left:22px}
+ol.st li{margin-bottom:9px;padding-left:2px}
+ol.st b{font-weight:650}
+.nums td:last-child{font-variant-numeric:tabular-nums}
+.nums td:first-child{color:var(--ink3);width:42%}
+.note{background:var(--soft);border-radius:10px;padding:14px 16px;font-size:15px;color:var(--ink2);margin-top:16px}
+.note b{color:var(--ink)}
+.cdv td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:2px 32px;margin-top:10px}
+.gl p{font-size:15px;color:var(--ink2);margin:0;padding:8px 0;border-bottom:1px solid var(--line)}
+.gl b{color:var(--ink)}
+a{color:var(--acc)}
+footer{color:var(--ink3);font-size:14px}
+footer li{margin-bottom:4px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-weight:600;color:var(--ink3);font-size:12px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top"><div class="wrap">
+<h1>Cinco experts, um mesmo desenho: a VSL compra o cliente, o backend paga a conta</h1>
+<p class="lede">Os cinco convidados do Segredos da Escala usam tráfego frio com VSL para colocar compradores na base, muitas vezes perto do empate. O lucro grande vem depois da primeira compra: upsell one-click, webinário diário, ascensão ao vivo, lançamento só para alunos, assinatura e time comercial. Abaixo, o que cada um faz, o fluxo desenhado e como isso conversa com o Clube do Valor.</p>
+<figure style="margin-top:26px">
+<div class="scroll"><table class="mx" id="mx" aria-label="Matriz de peças de funil por expert"></table></div>
+<figcaption>No celular, arraste a tabela para o lado. Ponto azul: o expert usa a peça e falou dela no episódio. Traço: não citou. Todos usam VSL no front e upsell; a peça que mais gera caixa, segundo Nathan e Gustavo, é o webinário diário.</figcaption>
+</figure>
+</div></header>
+
+<nav class="nav" aria-label="Seções"><div class="in">
+<a href="#comum">Em comum</a><a href="#nathan">Nathan Fuchs</a><a href="#gustavo">Gustavo Lopes</a><a href="#vicente">Vicente Lima</a><a href="#boaz">Boaz e Kauê</a><a href="#thiago">Thiago ROAS</a><a href="#diverge">Divergências</a><a href="#cdv">No Clube do Valor</a><a href="#glossario">Glossário</a>
+</div></nav>
+
+<section class="band" id="comum"><div class="wrap">
+<h2>O que todos repetem</h2>
+<p class="meta">Cinco ideias aparecem em pelo menos quatro dos cinco episódios.</p>
+<div class="common">
+<div><b>VSL é aquisição, não modelo de negócio</b><span>O front existe para comprar base qualificada; quem depende só dele "morre pós-escala" quando o criativo cansa.</span></div>
+<div><b>Ticket de front perto de R$297</b><span>Abaixo disso a conta não fecha (R$97 com VSL não paga o tráfego); acima, o frio para de comprar sem autoridade.</span></div>
+<div><b>O upsell muda a matemática</b><span>Com 70% pagando no cartão, o upsell one-click sobe o ticket médio e libera CPA maior no leilão.</span></div>
+<div><b>Funil é matemática</b><span>CPM, CTR, CPC, connect rate, play rate, retenção no pit, conversão, ticket médio. Corrija o gargalo mais barato primeiro.</span></div>
+<div><b>Criativo em volume e por formato</b><span>De 10 a 100 por semana, 80% variando o que já vende e 20% testando formatos novos, muitas vezes tirados do orgânico.</span></div>
+<div><b>A base é vendida várias vezes</b><span>Webinário gravado, ascensão ao vivo, lançamento para alunos e comercial atacam o mesmo comprador em momentos diferentes.</span></div>
+</div>
+<div class="key"><span><i class="m"></i>Etapa onde o dinheiro entra</span><span><i></i>Etapa de aquisição ou aquecimento</span><span><i class="p"></i>Alternativa ou próximo passo</span></div>
+</div></section>
+
+<section class="band ex" id="nathan"><div class="wrap">
+<h2>Nathan Fuchs: a VSL compra o cliente, webinário e assinatura pagam a conta</h2>
+<p class="meta">Episódio #185 · renda extra com IA ("sistema milionário"), com a esposa e sócia como expert · recorde de ~R$12 mi em abril, pico de R$1 mi em um dia, média de ~R$200 mil/dia</p>
+<figure><div class="flow" data-f="nathan"></div><figcaption>No celular, arraste o desenho para o lado. O caixa do ano, segundo ele: cerca de 60% do webinário diário, 30% do software por assinatura e só 10% do front de VSL.</figcaption></figure>
+<div class="two">
+<div><h3>Estratégias</h3><ol class="st">
+<li><b>Quiz antes da VSL.</b> Quem ia abandonar sai no quiz; quem fica chega mais consciente. Play rate de 57% para 95–97%, retenção até o pit de ~20% para 50–60%, conversão de 1% para 2,5%.</li>
+<li><b>Upsell 2 com mentoria de R$2 mil.</b> ~8% compram e o ticket médio sobe de ~R$480–500 para ~R$600, com menos reembolso imediato.</li>
+<li><b>Janela de extração de LTV de 7 dias.</b> Mede quanto o cliente gasta na primeira semana (ex.: ~R$650 de um LTV de R$800) e escala o front com base nisso, não no ticket médio. Paga mais por venda e ganha o leilão.</li>
+<li><b>Webinário diário gravado</b>, no formato Perfect Webinar (três segredos, pit no fim), o mesmo desde janeiro. 33% das compras saem no mesmo dia e o restante em até 3 dias; depois do 4º dia quase ninguém compra.</li>
+<li><b>"Hammer WhatsApp".</b> Sete pontos de convite (página de obrigado, WhatsApp, e-mail, área de membros, cards) e um disparo diário pela API oficial para quem comprou nos últimos 7 dias, sempre com a mesma cópia ("venda aprovada, sua comissão é X"). Um único grupo silenciado, trocado a cada 2 mil pessoas.</li>
+<li><b>Software dentro do curso.</b> Uma aula inteira apresenta a assinatura; de cada 1.000 que assistem, ~990 cadastram o cartão. Modelo "Smart Fit": o foco é tokenizar cartão. Área de membros gamificada leva o aluno até o módulo 2.</li>
+<li><b>Colchões empilhados:</b> comprador da mentoria vira afiliado (~R$60 mil), IA própria de R$97 (~R$200 mil de recorrência), parcerias com ferramentas, indicação da plataforma de pagamento (R$200–300 mil/ano), YouTube orgânico (~R$100 mil/mês).</li>
+<li><b>Por onde começar.</b> Sem expert: software com teste grátis no order bump ou upsell. Com expert: webinário e upsell 2 juntos; produto do webinário com 7–8× o ticket do front e diferente do upsell 1.</li>
+</ol></div>
+<div><h3>Números e regras</h3>
+<table class="nums"><tbody>
+<tr><td>Comparecimento no webinário</td><td>30–50% dos compradores</td></tr>
+<tr><td>Conversão de quem está ao vivo</td><td>10–15%</td></tr>
+<tr><td>Recorrência do software</td><td>R$150–250 mil/mês; 30–35% do caixa</td></tr>
+<tr><td>Testes de cópia de WhatsApp</td><td>70+; venceu a mais antiga</td></tr>
+<tr><td>Elasticidade de preço</td><td>VSL fria até ~R$2 mil; webinário e call aguentam mais</td></tr>
+<tr><td>Sazonalidade do nicho</td><td>1º e 4º trimestres vendem mais</td></tr>
+</tbody></table>
+<div class="note"><b>Mentalidade.</b> Uma escala é exceção, não padrão: não subir custo de vida com ela. Ler a maré e remar antes da onda, em vez de pular em toda moda (low ticket, high ticket). Estudar copy clássica amplifica depois do 0 → 1, não antes.</div>
+</div></div>
+</div></section>
+
+<section class="band ex" id="gustavo"><div class="wrap">
+<h2>Gustavo Lopes: o funil é matemática, e vários funis seguram o mês</h2>
+<p class="meta">Episódio #174 · expert Guilherme Cirilo (vender online) · ~R$40 mi em 8 meses, média de R$5–5,5 mi/mês, pico de R$7 mi · lucro de R$1–3 mi/mês</p>
+<figure><div class="flow" data-f="gustavo"></div><figcaption>Cada comprador recebe quatro estímulos depois do front: webinário gravado no dia seguinte, ligação do comercial, ascensão ao vivo em 15 dias e lançamento a cada 2 meses.</figcaption></figure>
+<div class="two">
+<div><h3>Estratégias</h3><ol class="st">
+<li><b>Trajetória.</b> R$450 mil em 2024 inteiro → R$250 mil em jan/25 → R$20 mil/dia em jul/25 → R$100 mil/dia em ago/25 → nova VSL → R$200–300 mil/dia.</li>
+<li><b>Ache o gargalo barato.</b> Subir connect rate de 75% para 90% é mais fácil que ganhar 1 ponto de conversão na VSL. Primeiros ajustes dele: connect rate, preço e oferta do upsell, upsell 2.</li>
+<li><b>Do zero aos R$20 mil/dia é ajuste; de 20 a 100 é replicar</b> o que funcionou e ter "20 segundos de coragem" para pôr verba.</li>
+<li><b>Criativo #241:</b> react de um vídeo de Pablo Marçal mandando abrir loja na Shopee. É ancoragem de autoridade: alguém grande falando do que você ensina. Levou de 20 para 100 mil/dia e ainda gera variações.</li>
+<li><b>Upsell 1 facilita, upsell 2 aproxima.</b> Nunca "próximo passo" (ensinar a investir depois de ensinar a ganhar). Facilitador acelera a mesma promessa (~25%); aproximador dá acesso ao expert (5–10%). O produto de lançamento virou o upsell 2 (R$797 contra R$997 no lançamento).</li>
+<li><b>Teoria "Tigrinho-Monjaro".</b> A oferta tem de ficar o mais perto possível de "clicar e acontecer": IAs que fazem o trabalho nos entregáveis. Oferta é transformação do ponto A ao B, não pilha de bônus.</li>
+<li><b>Webinário gravado no D+1</b>, nunca no mesmo dia, com antecipação pela API: 20h do dia da compra, manhã seguinte e na hora.</li>
+<li><b>Ascensão ao vivo quinzenal</b> para quem precisa de mais tempo: sorteio de notebook prometido na VSL garante comparecimento, e o pit vem antes do sorteio.</li>
+<li><b>Lançamento a cada 2 meses só para a base:</b> captação de 15 dias, CPLs de 3–4 h. Metade dos inscritos já é aluno, então R$40–50 mil de tráfego viram R$1–1,5 mi.</li>
+<li><b>Comercial desde abril:</b> liga no dia seguinte ao webinário, prioriza quem assistiu. Ticket de R$600–1.000, time presencial. Próximo passo: high ticket de R$5–10 mil para ~100 mil alunos.</li>
+</ol></div>
+<div><h3>Números e regras</h3>
+<table class="nums"><tbody>
+<tr><td>Ponto de empate do front</td><td>ROAS ~1,5–1,6 depois de imposto e reembolso</td></tr>
+<tr><td>Webinário diário</td><td>~400 compras → ~200 ao vivo → ~40 vendas; R$30–40 mil/dia</td></tr>
+<tr><td>Ascensão quinzenal</td><td>R$300–500 mil por edição</td></tr>
+<tr><td>Criativos</td><td>50–100 por semana, 80% replicando</td></tr>
+<tr><td>Leads de VSL</td><td>10 testadas por mês</td></tr>
+<tr><td>Rotina</td><td>seg reunião de funil · ter grava · qua edita · qui sobe</td></tr>
+</tbody></table>
+<div class="note"><b>Ordem de implantação.</b> Quem vem de lançamento pluga primeiro o lançamento para a base. Quem vem de DR faz uma ascensão ao vivo, descobre em quantos dias o aluno compra e só então grava o webinário diário. Comercial fica por último, porque sai da zona de conforto.</div>
+</div></div>
+</div></section>
+
+<section class="band ex" id="vicente"><div class="wrap">
+<h2>Vicente Lima: lucro já na aquisição e três famílias de funil</h2>
+<p class="meta">Episódio #164 · coprodutor com vários experts · múltiplos 7 dígitos por mês · lançamento de abril: R$56 mil investidos, ~R$600 mil faturados</p>
+<figure><div class="flow" data-f="vicente"></div><figcaption>Compra de base à esquerda, recompra com produtos baratos no meio e ascensão ao vivo à direita; em azul, onde o dinheiro entra. Tudo desagua na mesma área de membros e no mesmo grupo do mês.</figcaption></figure>
+<div class="two">
+<div><h3>Estratégias</h3><ol class="st">
+<li><b>Só coproduz mercado endereçável.</b> Médico, advogado ou nicho pequeno recebe implementação paga, não sociedade.</li>
+<li><b>Front sempre com lucro.</b> Não aceita "perder na entrada para ganhar depois": o jogo é caixa, não equity.</li>
+<li><b>Subir o produto uma casa no nicho.</b> Em vez de "escalar ofertas na gringa", vender "ganhar dinheiro com vídeo de vendas". Base menos qualificada, mas com lucro, e o pós-venda educa.</li>
+<li><b>Compra de base:</b> VSL acima de R$200 (R$147–297) e quiz com micro-VSL acima de R$100, este também como remarketing para quem viu a VSL e não comprou.</li>
+<li><b>Aula 1:</b> responder a pesquisa e entrar no grupo. Micropesquisas ao longo do curso, trocadas por um PDF.</li>
+<li><b>Produtos de recompra saem das pesquisas</b> ("qual seria seu próximo passo?", "se tivesse 1 hora com o expert, o que perguntaria?"): planilhas, agentes GPT, masterclasses de R$27–67, com link direto ao checkout na descrição da aula.</li>
+<li><b>Grupo de conteúdo mensal:</b> 90% conteúdo, 10% pit; meteórico (oferta-relâmpago no grupo) para quem não comprou.</li>
+<li><b>Webinário perpétuo gravado semanal ou quinzenal</b> vendendo o combo dos produtos baratos com desconto (melhor faixa: R$397–497). Diário deu trabalho demais ao suporte.</li>
+<li><b>Lançamento pago ao vivo mensal:</b> ingresso dado aos compradores e vendido por R$37–67 em remarketing, sorteios temáticos, até 5 h de conteúdo, pit de formação de R$797–997 (até R$2 mil em carreira).</li>
+<li><b>Fora do funil:</b> canais dark comprados que mostram o expert, patrocínios, media for equity, mentoria B2B quando a pesquisa revela profissionais na base (ex.: terapeutas).</li>
+</ol></div>
+<div><h3>A conta que decide se vale fazer</h3>
+<table class="nums"><tbody>
+<tr><td>Vendas do front</td><td>50/dia → 1.500/mês</td></tr>
+<tr><td>Entram no grupo (80%)</td><td>1.200</td></tr>
+<tr><td>Comparecem (30%)</td><td>360</td></tr>
+<tr><td>Compram (10%)</td><td>36</td></tr>
+<tr><td>A R$500</td><td>R$18 mil: melhor gravar criativo</td></tr>
+<tr><td>Com 100/dia e R$1.000</td><td>72 vendas: R$72 mil, quase tudo lucro</td></tr>
+</tbody></table>
+<div class="note"><b>A analogia dele.</b> A VSL vende o carro de entrada, os produtos baratos são os acessórios (estribo, engate, proteção) e o lançamento vende a versão topo. Os acessórios só fazem sentido para quem já comprou o carro, por isso não aparecem no perfil.</div>
+</div></div>
+</div></section>
+
+<section class="band ex" id="boaz"><div class="wrap">
+<h2>Boaz e Kauê: VSL longa com expert desconhecido, feita por pesquisa e testada por isolamento</h2>
+<p class="meta">Episódio #152 · experts sem audiência, tráfego 100% frio · rejuvenescimento facial (dias de R$100 mil) · mandarim para idosos: R$1,4 mi/ano com R$300 mil de tráfego</p>
+<figure><div class="flow" data-f="boaz"></div><figcaption>O processo vai da pesquisa à monetização: cada variável (criativo, lead, oferta) é testada separada para saber onde está o problema quando algo não vende.</figcaption></figure>
+<div class="two">
+<div><h3>Estratégias</h3><ol class="st">
+<li><b>Por que trocaram o lançamento:</b> em 2023 fizeram R$2 mi no ano com o caixa preso ao próximo lançamento; a VSL dava mais lucro e menos ansiedade.</li>
+<li><b>Expert sem audiência funciona.</b> A primeira tinha 412 seguidores e fez R$120 mil no 1º mês. Importa mais ler bem o teleprompter, seguir a cópia, gravar criativo toda semana, ter bom relacionamento e dedicação do que ter seguidores.</li>
+<li><b>Produto do front:</b> dor urgente ("tirar o siso", não "clareamento"), começo-meio-fim, formato desafio (ex.: 21 dias), em vídeo, R$197–297. Nada de aula ao vivo no front: canibaliza o upsell.</li>
+<li><b>Cinco pesquisas antes de escrever:</b> avatar, concorrência (a "estrutura invisível" de 2–3 concorrentes), orgânico viral, produto (mecanismo natural do expert) e entrevista com o expert (credenciais e histórias).</li>
+<li><b>One-pager:</b> Big Idea com nome chiclete que não revela o método ("truque do dedo", não "yoga facial"), mecanismo do problema e da solução partindo de uma crença que o público já tem, oferta.</li>
+<li><b>Escrevem o mecanismo primeiro e a lead por último.</b> VSL de ~1 h (5–6 mil palavras); o preço aparece por volta dos 40 minutos.</li>
+<li><b>Estrutura:</b> lead → credibilidade → história emocional → descoberta → mecanismo do problema → mecanismo da solução → transição → oferta em fases com bônus estratégicos e ancoragem emocional → garantia e fechamento.</li>
+<li><b>Promessa sempre amarrada a uma prova que o público valoriza:</b> para mulheres 65+, aparecer no Jornal da Record vendeu mais que Harvard.</li>
+<li><b>Celebridade:</b> uma atriz cobrou R$80 mil por dois vídeos; o faturamento foi de R$400–500 mil para mais de R$1 mi/mês com ROAS ~3.</li>
+<li><b>Escala:</b> metas de CPC e CPM por ROAS, otimização a cada ~2 h, mais verba nos melhores dias (sáb, dom, seg) e horários, menos à noite no projeto que vende de manhã.</li>
+</ol></div>
+<div><h3>Regras de teste</h3>
+<table class="nums"><tbody>
+<tr><td>Lote de criativos</td><td>10 corpos × 3 hooks</td></tr>
+<tr><td>Teste</td><td>CBO, ~1 ticket em 2 dias</td></tr>
+<tr><td>Criativo validado</td><td>2–3 vendas no teste</td></tr>
+<tr><td>Leads por VSL</td><td>3–5, testadas só com criativos validados</td></tr>
+<tr><td>Antes de descartar uma VSL</td><td>2 leads e 2 levas de criativos</td></tr>
+<tr><td>Produção</td><td>~1.000 criativos desde outubro</td></tr>
+</tbody></table>
+<div class="note"><b>Criativo.</b> Primeiro o formato do nicho (podcast, caixinha de perguntas, UGC com atriz), depois a cópia. Vídeos virais do YouTube viram o gancho dos primeiros segundos. Desde o Andromeda, variações precisam ser realmente diferentes, não só a cor do título.</div>
+</div></div>
+</div></section>
+
+<section class="band ex" id="thiago"><div class="wrap">
+<h2>Thiago ROAS: o nicho define o teto, e o funil se otimiza antes do tráfego</h2>
+<p class="meta">Episódio #122 · funis perpétuos em nichos white · uma expert dele fez R$3,8–3,9 mi de faturamento e R$2,2 mi de lucro em maio</p>
+<figure><div class="flow" data-f="thiago"></div><figcaption>Primeiro a decisão de nicho; depois cada degrau do funil é otimizado antes de mexer no tráfego. O degrau tracejado é o caminho para nichos pequenos ou profissionais.</figcaption></figure>
+<div class="two">
+<div><h3>Estratégias</h3><ol class="st">
+<li><b>Dois funis-pai:</b> autoridade (lançamento: compra-se o expert) e conversão de público frio (escala rápida, sem depender de conteúdo).</li>
+<li><b>O nicho tem teto.</b> Qualquer nicho faz ~R$100 mil de lucro por mês no perpétuo; só big nicho (mais de 10 mi de compradores potenciais) passa de R$1 mi. Nicho profissional ou micro vai para lançamento pago, mentoria e high ticket.</li>
+<li><b>Ticket de ouro do perpétuo frio: R$297.</b> Acima disso o jogo vira autoridade.</li>
+<li><b>VSL escala mais que low ticket:</b> ~70% pagam no cartão, o upsell é one-click e as métricas aparecem em 24–48 h. No low ticket o Pix derruba o upsell, tudo depende de CPA, o criativo estático vende mais e o botão de compra vai no fim da página, nunca no topo.</li>
+<li><b>Formato é rei.</b> A mesma cópia, gravada como atendimento de call center, dobrou a conversão. Leitura de teleprompter olhando para a câmera está saturada.</li>
+<li><b>VSL de 20–30 min, no mínimo 3 leads,</b> promessa no começo. No pit, a página de vendas abre inteira abaixo do vídeo, começando simples (provas, depoimentos, botões, preço, bônus).</li>
+<li><b>IA para roteiro:</b> sobe no Manus as próprias VSLs escaladas e um documento de persona, pede variações e refina; uma VSL nova por semana até achar a vencedora.</li>
+<li><b>Funil antes do tráfego:</b> checkout limpo, order bumps um de cada vez, upsell em vídeo com título que não parece venda, formato diferente do front ("feito para você"), downsell com metade do preço e 6 meses, botão "não quero" visível, agendamento de call como último degrau, teste de 7 dias one-click.</li>
+<li><b>Backend:</b> 1–2 webinários por mês para quem comprou o front e não o upsell, e outro para quem comprou, vendendo o próximo passo.</li>
+</ol></div>
+<div><h3>Tráfego, na ordem</h3>
+<table class="nums"><tbody>
+<tr><td>Métrica-guia</td><td>custo de initiate checkout = 10–20% do ticket</td></tr>
+<tr><td>Teste</td><td>CBO, 1 criativo por conjunto, gasto mínimo ≥ custo de checkout, 48 h</td></tr>
+<tr><td>1º passo de escala</td><td>melhores criativos em Advantage+ com 2–3× a verba</td></tr>
+<tr><td>2º passo</td><td>Advantage+ com limite de custo perto do ticket médio</td></tr>
+<tr><td>Ritmo</td><td>+20% por dia; leitura 7-3-1 dias</td></tr>
+<tr><td>Checkout e bumps</td><td>≥20% de conversão; até 3 bumps somando ≥30%, até R$97</td></tr>
+</tbody></table>
+<div class="note"><b>Sem "day trade".</b> Subir e descer verba no mesmo dia e duplicar campanha em massa reinicia o aprendizado e faz campanhas roubarem conversão umas das outras. Antes de desligar algo que caiu, corte a verba pela metade: muitas vezes volta a vender.</div>
+</div></div>
+</div></section>
+
+<section class="band" id="diverge"><div class="wrap">
+<h2>Onde eles discordam</h2>
+<p class="meta">Mesmo com o desenho parecido, as regras práticas mudam. Vale escolher uma linha e testar.</p>
+<div class="scroll"><table class="stack" id="dv"></table></div>
+</div></section>
+
+<section class="band ex" id="cdv"><div class="wrap">
+<h2>No Clube do Valor: o CAN escala pelo backend e pela qualificação, não por uma VSL perpétua</h2>
+<p class="lede" style="margin-top:0">Pelo critério do Thiago ROAS, o CAN (empresários de serviços com faturamento acima de R$1 mi, mentoria de R$75–84 mil) é nicho profissional de meio e fundo de funil: não escala vendendo a mentoria numa VSL fria. O que os cinco fazem e cabe no CAN são as peças de qualificação, comparecimento, ascensão e comercial. Já o perfil de dinheiro e riqueza do Ramiro é big nicho de topo de funil, onde o perpétuo de VSL faz sentido.</p>
+<div class="scroll"><table class="stack cdv" id="cd"></table></div>
+<div class="note"><b>Leitura minha, não fala dos experts.</b> Os números do CAN vêm da base interna de copy do CAN (R$2,5 mi faturados, 44 membros, evento presencial de 20 ingressos com R$300 mil e 15% de conversão, downsells de 6 e 3 meses). As ideias da última coluna são hipóteses para testar. Para o lado de investimentos, recomendação de carteira e gestão exigem habilitação na CVM, ponto que o próprio Nathan levanta.</div>
+</div></section>
+
+<section class="band" id="glossario"><div class="wrap">
+<h2>Glossário rápido</h2>
+<div class="gl" id="gl"></div>
+</div></section>
+
+<footer class="band top" style="border-top:1px solid var(--line);border-bottom:0"><div class="wrap">
+<p>Fontes: transcrições automáticas dos episódios do podcast Segredos da Escala (VTURB). Nomes de marcas e números estão como foram ditos e podem ter erros de transcrição.</p>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=RBZY9bdiCY4">#185 · Nathan Fuchs</a></li>
+<li><a href="https://www.youtube.com/watch?v=Pet_ODNts04">#174 · Gustavo Lopes</a></li>
+<li><a href="https://www.youtube.com/watch?v=7yAKrbaDzSA">#164 · Vicente Lima</a></li>
+<li><a href="https://www.youtube.com/watch?v=zoChfFHnlOQ">#152 · Boaz Oliveira e Kauê Atávila</a></li>
+<li><a href="https://www.youtube.com/watch?v=qj04cUeaRAw">#122 · Thiago ROAS</a></li>
+</ul>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const MXH=['Expert','VSL no front','Quiz antes','Upsell one-click','Webinário gravado','Ao vivo ou lançamento p/ base','Low tickets de recompra','Assinatura ou software','Comercial ou call','Afiliados e parcerias'];
+const MX=[
+['Nathan Fuchs','ticket médio ~R$480','conversão 1% → 2,5%','mentoria R$2 mil','diário, ~60% do caixa','','','~30% do caixa','','afiliados, IA própria, indicação'],
+['Gustavo Lopes','R$297','','R$597 + R$797','diário, D+1','quinzenal + a cada 2 meses','','','liga no D+2',''],
+['Vicente Lima','R$147–297, com lucro','remarketing','sim','semanal, vende o combo','evento pago mensal','R$27–67 na área','','pré-vendas B2B','canais dark, patrocínio'],
+['Boaz e Kauê','~1 h, R$197–297','','sim','','lançamento p/ alunos','','','',''],
+['Thiago ROAS','R$297, 20–30 min','','feito para você + downsell','recuperação do upsell','lançamento pago (nichos menores)','funil alternativo','teste de 7 dias','call no último degrau','']
+];
+document.getElementById('mx').innerHTML='<thead><tr>'+MXH.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+MX.map(r=>'<tr>'+r.map((c,i)=>i===0?'<td>'+esc(c)+'</td>':(c?'<td><span class="dot"></span>'+esc(c)+'</td>':'<td class="no">—</td>')).join('')+'</tr>').join('')+'</tbody>';
+
+const DVH=['Tema','Nathan','Gustavo','Vicente','Boaz e Kauê','Thiago'];
+const DV=[
+['O front precisa dar lucro?','Não: escala pelo que extrai em 7 dias','Aceita ROAS baixo porque o backend paga','Sim, sempre','Sim, com metas de CPC/CPM por ROAS','Sim; só o perpétuo pode lucrar R$2–3 mi/mês'],
+['Frequência do webinário gravado','Diário','Diário, no D+1','Semanal ou quinzenal','Não citou','1–2× por mês, para recuperar upsell'],
+['Tamanho da VSL','Não citou','Não citou','Não citou','~1 h','20–30 min'],
+['Mexer na verba','Gastar muito quando a engrenagem funciona','Coragem para subir rápido','Não citou','Subir forte no mesmo dia nos dias bons','+20%/dia, sem subir e descer no mesmo dia'],
+['Antes da VSL','Quiz','Connect rate da página','Quiz como remarketing','Pesquisa e one-pager','Escolha do nicho'],
+['Upsell ideal','Produto mais caro (mentoria)','Facilitador, depois aproximador','Opcional; foco na área de membros','Produto que o front gera necessidade','Mesma promessa em outro formato ("feito para você")']
+];
+document.getElementById('dv').innerHTML='<thead><tr>'+DVH.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+DV.map(r=>'<tr>'+r.map((c,i)=>i===0?'<td><b>'+esc(c)+'</b></td>':'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody>';
+
+const CDH=['Peça no CAN','O que os experts fazem','Ideia para testar'];
+const CD=[
+['Oferta que se Paga','Vicente e Thiago: front com lucro. Nathan: medir o LTV dos primeiros 7 dias.','Produto de entrada pago para empresários (imersão online ou "Plano de Escala" em formato desafio, R$297–497) que pague o tráfego e vire fila para o diagnóstico. Medir receita por lead em 7 e 30 dias, não só CPL.'],
+['Isca que Qualifica','Nathan: quiz antes da VSL dobrou a conversão. Thiago: escolher nicho e ticket pelo teto do mercado.','Quiz curto (serviços? faturamento? maior gargalo?) antes do formulário do diagnóstico e do webinário "O Código da Escala Digital"; o SDR recebe o lead já classificado.'],
+['Tráfego que Escala','Gustavo e Boaz: ritual semanal de criativos, 80/20, react de autoridade, várias leads por VSL.','Ritual seg–qui de gravação com o Ramiro; reacts de falas públicas de nomes da MLS, se houver autorização; três aberturas para cada webinário ou VSL de evento.'],
+['Comparecimento','Nathan: "Hammer WhatsApp" diário. Gustavo: antecipação na noite da compra, na manhã seguinte e na hora.','Três toques pela API oficial antes de cada diagnóstico, webinário e evento; medir show-up como métrica principal da semana.'],
+['Time que Fecha','Gustavo: comercial liga no dia seguinte ao webinário, priorizando quem assistiu. Thiago: agendamento de call como último degrau.','SLA de contato em 24–48 h após cada webinário ou evento, com agenda do diagnóstico embutida na página de obrigado.'],
+['Ascensão recorrente','Gustavo: ascensão quinzenal ao vivo. Vicente: lançamento pago mensal. Thiago: webinário de recuperação.','O evento presencial já é esse funil (15% de conversão). Testar uma versão online paga e mensal entre os presenciais, e gravar a melhor masterclass do follow-up como webinário de recuperação.'],
+['Downsell','Thiago: metade do preço e metade do tempo para quem disse não.','Os planos de 6 meses (R$36 mil) e 3 meses (R$20 mil) já existem: oferecer de forma sistemática no follow-up de quem não fechou.'],
+['Perfil de dinheiro e riqueza','Thiago: big nicho escala no perpétuo. Nathan: em finanças, backend de carteira ou consultoria cria LTV alto.','Perpétuo de VSL de R$297 em educação financeira com o Ramiro; Reels e Stories com palavra-chave de DM alimentam o remarketing; backend com assinatura e cross-sell para WS e CAN, respeitando a CVM.']
+];
+document.getElementById('cd').innerHTML='<thead><tr>'+CDH.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+CD.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody>';
+
+const GL=[
+['VSL','vídeo de vendas; a página só mostra o botão no momento do pit.'],
+['Lead','os primeiros minutos da VSL ou do criativo, onde mais gente sai.'],
+['Pit','o momento em que o preço e a oferta aparecem.'],
+['Front, upsell, downsell','a primeira compra; a oferta logo depois; a versão mais barata para quem recusou.'],
+['Order bump','caixinha extra no checkout, comprada junto.'],
+['One-click','upsell comprado com um clique, usando o cartão já salvo.'],
+['ROAS','faturamento dividido pelo gasto em anúncio.'],
+['CPA, CPM, CTR, CPC','custo por venda, por mil impressões, taxa de clique, custo por clique.'],
+['Connect rate','dos que clicaram, quantos carregaram a página.'],
+['Play rate','dos que chegaram, quantos deram play no vídeo.'],
+['Initiate checkout','quem chegou ao checkout; custo dele guia o tráfego.'],
+['CBO e Advantage+','tipos de campanha na Meta: verba na campanha e campanha automática.'],
+['Low ticket','produto barato (até ~R$100) vendido em página simples.'],
+['Lançamento pago','evento ao vivo com ingresso barato e venda no fim.'],
+['Meteórico','oferta-relâmpago dentro de um grupo de WhatsApp.'],
+['LTV','quanto um cliente gasta com você ao longo do tempo.']
+];
+document.getElementById('gl').innerHTML=GL.map(g=>'<p><b>'+esc(g[0])+':</b> '+esc(g[1])+'</p>').join('');
+
+/* fluxos: nós [id,col,linha,título,subtítulo,tipo] tipo m=dinheiro p=alternativa; arestas [de,para,rótulo] */
+const F={
+nathan:{cols:['Aquisição','Pré-venda','Front-end','Pós-compra','Aquecimento','Lucro'],nodes:[
+['a',0,1,'Criativos na Meta','ganchos lateralizados'],
+['b',1,0,'Quiz','play rate 57% → 95%'],
+['c',1,1,'VSL','conversão 1% → 2,5%'],
+['d',2,1,'Front + bumps','~10% do caixa','m'],
+['e',2,2,'Upsell 2: mentoria','R$2 mil · ~8% compram','m'],
+['f',3,1,'7 pontos de contato','obrigado, e-mail, área'],
+['g',3,2,'Software na aula','assinatura · ~30%','m'],
+['h',4,1,'Grupo + API diária','mesma cópia por 7 dias'],
+['i',5,1,'Webinário diário','~60% do caixa','m'],
+['j',5,2,'Afiliados e parcerias','colchões extras','m']],
+edges:[['a','b','clique'],['b','c','conscientiza'],['c','d','pit'],['d','e','one-click'],['d','f','compra'],['f','g','aula do curso'],['f','h','convite'],['h','i','diário'],['i','j','compradores']]},
+gustavo:{cols:['Aquisição','Venda','Front-end','Aquecimento','Backend','Próximo'],nodes:[
+['a',0,1,'Criativos','50–100 por semana'],
+['b',1,1,'VSL','10 leads por mês'],
+['c',2,1,'Front R$297','empate ~ROAS 1,5'],
+['d',2,2,'Upsell 1: facilita','R$597 · ~25%','m'],
+['e',2,3,'Upsell 2: aproxima','R$797 · 5–10%','m'],
+['f',3,1,'Antecipação via API','20h · manhã · na hora'],
+['g',4,0,'Webinário D+1','R$30–40 mil/dia','m'],
+['h',4,1,'Comercial liga','R$600–1.000','m'],
+['i',4,2,'Ascensão ao vivo','R$300–500 mil','m'],
+['j',4,3,'Lançamento p/ base','R$1–1,5 mi','m'],
+['k',5,3,'High ticket','R$5–10 mil','p']],
+edges:[['a','b','clique'],['b','c','pit'],['c','d','one-click'],['d','e','segue'],['c','f','compra'],['f','g','convite'],['g','h','não comprou'],['h','i','15 dias depois'],['i','j','a cada 2 meses'],['j','k','base']]},
+vicente:{cols:['Tráfego','Compra de base','Pós-compra','Recompra','Recompra','Ascensão'],nodes:[
+['a',0,0,'Tráfego frio','subnicho uma casa acima'],
+['b',1,0,'VSL com lucro','acima de R$200'],
+['c',1,1,'Quiz + micro-VSL','remarketing'],
+['d',2,0,'Aula 1','pesquisa + grupo'],
+['e',3,0,'Low tickets na aula','R$27–67, checkout direto','m'],
+['f',3,1,'Grupo do mês','90% conteúdo, 10% pit'],
+['g',4,1,'Webinário gravado','combo R$397–497','m'],
+['h',4,2,'Meteórico','oferta-relâmpago','m'],
+['i',5,0,'Evento pago ao vivo','ingresso R$37–67 ou grátis'],
+['j',5,1,'Formação','R$797–2.000','m']],
+edges:[['a','b','clique'],['b','c','não comprou'],['b','d',''],['c','d','compra'],['d','e',''],['d','f','entra no grupo'],['f','g',''],['g','h','não comprou'],['f','i','ingresso'],['i','j','pit no fim']]},
+boaz:{cols:['Pesquisa','Planejamento','Roteiro','Teste','Front-end','Depois'],nodes:[
+['a',0,1,'5 pesquisas','~7 dias'],
+['b',1,1,'One-pager','Big Idea · mecanismo'],
+['c',2,1,'VSL de ~1 h','mecanismo primeiro'],
+['d',3,0,'10 corpos × 3 hooks','formato do nicho'],
+['e',3,1,'Teste em CBO','~1 ticket · 2 dias'],
+['f',3,2,'3–5 leads','com criativos validados'],
+['g',4,1,'Front R$197–297','desafio de 21 dias','m'],
+['h',5,0,'Escala no tráfego','otimiza a cada 2 h'],
+['i',5,2,'Ofertas para a base','upsell e lançamento','m']],
+edges:[['a','b',''],['b','c',''],['c','e','sobe'],['d','e','criativos'],['e','f','validou'],['e','g','vende'],['g','h','ROAS ok'],['g','i','alunos']]},
+thiago:{cols:['Nicho','VSL','Checkout','Pós-compra','Backend'],nodes:[
+['a',0,1,'Big nicho','> 10 mi de compradores'],
+['b',0,2,'Nicho pequeno','lançamento pago','p'],
+['c',1,1,'VSL 20–30 min','3 leads · formato'],
+['d',2,1,'Checkout limpo','≥ 20% de conversão'],
+['e',2,2,'Order bumps','1 por vez, até 3','m'],
+['f',3,1,'Upsell em vídeo','feito para você','m'],
+['g',3,2,'Downsell','metade do preço','m'],
+['h',3,0,'Agendar call','último degrau','m'],
+['i',4,1,'Webinário de recuperação','quem não fez upsell','m'],
+['j',4,2,'Webinário próximo passo','quem fez upsell','m']],
+edges:[['a','b','se não for'],['a','c','cria'],['c','d','pit'],['d','e','um a um'],['d','f','compra'],['f','g','não quero'],['f','h','último degrau'],['f','i',''],['f','j','comprou']]}
+};
+
+const CW=214,NW=172,NH=58,RP=98,TOP=42,L=16;
+function flow(key){
+const f=F[key],P={};
+let rows=0;for(const n of f.nodes){P[n[0]]={x:L+n[1]*CW,y:TOP+n[2]*RP,c:n[1],r:n[2]};rows=Math.max(rows,n[2]+1)}
+const W=L*2+(f.cols.length-1)*CW+NW,H=TOP+(rows-1)*RP+NH+18,gap=CW-NW;
+let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Fluxograma do funil: '+esc(f.nodes.map(n=>n[3]).join(', '))+'" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar-'+key+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink3)"/></marker></defs>';
+f.cols.forEach((c,i)=>{s+='<text x="'+(L+i*CW)+'" y="20" font-size="12" font-weight="600" fill="var(--ink3)">'+esc(c)+'</text>'});
+let lab='';
+for(const e of f.edges){const A=P[e[0]],B=P[e[1]];let d,lx,ly,anc='start';
+if(A.c===B.c){const x=A.x+NW/2,down=B.r>A.r,y1=down?A.y+NH:A.y,y2=down?B.y:B.y+NH;d='M'+x+' '+y1+' V'+(down?y2-2:y2+2);lx=x+7;ly=(y1+y2)/2+4}
+else{const x1=A.x+NW,y1=A.y+NH/2,x2=B.x,y2=B.y+NH/2;if(y1===y2){d='M'+x1+' '+y1+' H'+(x2-2);lx=(x1+x2)/2;ly=y1-7;anc='middle'}else{const mx=x1+gap/2;d='M'+x1+' '+y1+' H'+mx+' V'+y2+' H'+(x2-2);lx=mx+6;ly=y1+(y2>y1?RP/2:-RP/2)+4}}
+s+='<path d="'+d+'" fill="none" stroke="var(--ink3)" stroke-width="1.4" marker-end="url(#ar-'+key+')"/>';
+if(e[2])lab+='<text x="'+lx+'" y="'+ly+'" text-anchor="'+anc+'" font-size="11" fill="var(--ink2)" stroke="var(--bg)" stroke-width="4" paint-order="stroke" class="el">'+esc(e[2])+'</text>'}
+for(const n of f.nodes){const p=P[n[0]],m=n[5]==='m',pl=n[5]==='p';
+s+='<rect x="'+p.x+'" y="'+p.y+'" width="'+NW+'" height="'+NH+'" rx="8" fill="'+(m?'var(--acc)':'var(--bg)')+'" stroke="'+(m?'var(--acc)':'var(--ink3)')+'" stroke-width="1.4"'+(pl?' stroke-dasharray="5 4"':'')+'/>';
+s+='<text x="'+(p.x+12)+'" y="'+(p.y+24)+'" font-size="13.5" font-weight="700" fill="'+(m?'var(--on)':'var(--ink)')+'" class="nt">'+esc(n[3])+'</text>';
+s+='<text x="'+(p.x+12)+'" y="'+(p.y+43)+'" font-size="11.5" fill="'+(m?'var(--on)':'var(--ink2)')+'" class="nt">'+esc(n[4])+'</text>'}
+return s+lab+'</svg>'}
+for(const el of document.querySelectorAll('.flow')){el.innerHTML=flow(el.dataset.f);
+for(const t of el.querySelectorAll('text.nt')){try{if(t.getComputedTextLength()>NW-22){t.setAttribute('textLength',NW-22);t.setAttribute('lengthAdjust','spacingAndGlyphs')}}catch(_){}}}
+}
+</script>
+</body>
+</html>
