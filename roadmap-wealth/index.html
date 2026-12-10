@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluxograma · Roadmap de Escala em Wealth</title>
+<meta name="claude:search" content="Fluxograma completo do quiz Roadmap de Escala em Wealth: todas as perguntas, desvios e as 24 páginas finais a que cada combinação de respostas leva. Um diagrama grande de caixas e setas com três trilhas (FCI, PAC e WSC), seguido de uma tabela de finais e da lista de perguntas com suas opções. Também funciona como mapa de funil ou árvore de decisão do formulário.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap">
+<style>
+/* VOICE: clínico, de mesa de análise; o fluxograma fala primeiro.
+   IDEA: instrumento de precisão, uma placa de circuito do funil, lida de cima para baixo.
+   PICTURE: o fluxograma em SVG, largura total, com as três trilhas lado a lado.
+   COLOUR and TYPE: alumínio, preto, laranja #ff4f00 só nos finais que geram lead; Geist.
+   LAYOUT: título e números-chave, figura em faixa larga, legenda, tabela de finais, perguntas, observações. */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#ececee);--card:light-dark(#ffffff,#202226);--mute:light-dark(#5c6068,#a3a7ae);--line:light-dark(#b9bcc2,#3a3d43);--exit:light-dark(#cfd1d5,#33363b);--or:#ff4f00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.2vw,48px);line-height:1.05;margin:0 0 14px;font-weight:700;text-wrap:balance;max-width:22ch}
+h2{font-size:26px;line-height:1.15;margin:0 0 14px;font-weight:700;text-wrap:balance}
+p{max-width:70ch}
+.lede{font-size:17px;color:var(--mute);margin:0 0 24px}
+.kpis{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.kpi{flex:1 1 150px;padding:12px 18px 12px 0}
+.kpi b{display:block;font-size:34px;line-height:1.1;font-weight:500}
+.kpi span{font-size:14px;color:var(--mute)}
+.kpi.or b{color:var(--or)}
+.figband{padding:8px 0 24px}
+.figscroll{overflow-x:auto;padding:0 max(2vw,12px)}
+.figscroll svg{display:block;width:100%;min-width:1120px;max-width:1560px;height:auto;margin:0 auto}
+figcaption{max-width:1240px;margin:12px auto 0;padding:0 max(5vw,16px);color:var(--mute);font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px);font-size:14px}
+.legend i{display:inline-block;width:26px;height:16px;vertical-align:-3px;margin-right:7px;border:1.5px solid var(--ink);border-radius:3px;background:var(--card)}
+.legend .ld{background:var(--ink)}.legend .ls{border-style:dashed;background:transparent}.legend .lc{border-color:var(--or);border-width:2.5px}.legend .le{background:var(--or);border-color:var(--or)}.legend .lx{background:var(--exit);border-color:var(--mute)}
+svg text{font-family:Geist,system-ui,sans-serif}
+.n rect{fill:var(--card);stroke:var(--ink);stroke-width:1.3}
+.n text{fill:var(--ink);font-size:13px}
+.d rect{fill:var(--ink);stroke:var(--ink)}
+.d text{fill:var(--bg);font-size:13px;font-weight:500}
+.s rect{fill:var(--bg);stroke:var(--ink);stroke-dasharray:5 4;stroke-width:1.2}
+.s text{fill:var(--ink);font-size:13px}
+.g rect{fill:none;stroke:var(--line);stroke-dasharray:2 4}
+.g text{fill:var(--mute);font-size:12px}
+.c rect{fill:var(--card);stroke:var(--or);stroke-width:2.5}
+.c text{fill:var(--ink);font-size:13px;font-weight:500}
+.e rect{fill:var(--or);stroke:none}
+.e text{fill:#111;font-size:13px;font-weight:500}
+.x rect{fill:var(--exit);stroke:var(--mute);stroke-width:1.2}
+.x text{fill:var(--ink);font-size:13px}
+.ed{fill:none;stroke:var(--ink);stroke-width:1.3;opacity:.75}
+.lb rect{fill:var(--bg)}
+.lb text{fill:var(--ink);font-size:12px}
+.hd{fill:var(--mute);font-size:12px}
+.col{fill:var(--ink);font-size:15px;font-weight:700}
+.note{fill:var(--mute);font-size:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--card)}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:500;color:var(--mute);border-bottom:1.5px solid var(--ink);background:var(--bg)}
+td.num{text-align:right;white-space:nowrap}
+td b{white-space:nowrap}
+code{font-size:13px;background:var(--bg);padding:1px 5px;border-radius:3px}
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:500;padding:10px 0;min-height:44px;display:flex;align-items:center;gap:6px}
+summary:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.muted{color:var(--mute);font-weight:400}
+.qs>li{margin:0 0 14px}.qs ul{list-style:none;padding-left:0;margin:6px 0 0}.qs ul li{padding:2px 0}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:3px;padding:0 6px;color:var(--mute)}
+.obs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 36px;padding:0;margin:0;list-style:none}
+.obs li{border-top:1px solid var(--line);padding:14px 0}
+.obs b{display:block;margin-bottom:4px}
+.foot{font-size:14px;color:var(--mute)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}td.num{text-align:start}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<header class="band" style="padding-bottom:20px"><div class="wrap">
+<h1>Roadmap de Escala em Wealth: 3 trilhas e 24 finais possíveis</h1>
+<p class="lede">Tudo depende da primeira pergunta e de um gargalo por trilha. Quem quer começar vai para FCI, quem já atende clientes vai para PAC (ou FCI, com carteira até R$ 10 mi), e escritórios com 4 pessoas ou mais vão para WSC. Quatro saídas encerram o quiz sem pedir contato.</p>
+<div class="kpis">
+<div class="kpi"><b>75</b><span>telas no formulário</span></div>
+<div class="kpi"><b>2.075</b><span>combinações de resposta testadas</span></div>
+<div class="kpi or"><b>20</b><span>finais com captura de lead</span></div>
+<div class="kpi"><b>4</b><span>saídas sem captura</span></div>
+<div class="kpi"><b>3–22</b><span>telas por caminho</span></div>
+</div>
+</div></header>
+
+<section class="figband" aria-label="Fluxograma">
+<figure style="margin:0">
+<div class="figscroll"><svg id="fx" viewBox="0 0 1560 1600" role="img" aria-label="Fluxograma do quiz: entrada por parâmetro rota, quatro aberturas, pergunta 1 dividindo em trilhas FCI, PAC e WSC, cada uma com perguntas, telas intermediárias por gargalo, filtros de saída, captura de contato e páginas finais."></svg></div>
+<figcaption>Caixas pretas são perguntas que mudam o caminho; caixas brancas listam, em ordem, perguntas que não mudam o caminho. Os códigos nas setas (fg_2, pg_7, wi_6…) são as opções escolhidas; o texto completo de cada uma está em “Perguntas e opções”, abaixo. Em telas estreitas, arraste o diagrama para o lado.</figcaption>
+</figure>
+<div class="legend" style="margin-top:16px">
+<span><i class="ld"></i>Pergunta que decide o caminho</span>
+<span><i></i>Perguntas em sequência</span>
+<span><i class="ls"></i>Tela de texto (sem pergunta)</span>
+<span><i class="lc"></i>Captura de contato</span>
+<span><i class="le"></i>Final com lead e agenda</span>
+<span><i class="lx"></i>Saída sem captura</span>
+</div>
+</section>
+
+<section class="band"><div class="wrap">
+<h2>Os 24 finais e quem chega em cada um</h2>
+<p class="foot" style="margin-top:-6px">“Telas” conta da abertura até o final, incluindo as de texto. A variação vem de Q2 (aparece só para quem já atende clientes) e das telas intermediárias por gargalo.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Final</th><th>Trilha</th><th>Quem chega</th><th>Título exibido</th><th>O que a página oferece</th><th>Telas</th><th>Pede contato?</th></tr></thead>
+<tbody><tr><td><b>sem_oferta</b></td><td>Saída</td><td>Q1 = “Não pretendo atuar profissionalmente” (q1_d)</td><td>“Seu perfil hoje é de investidor, não de profissional de wealth.”</td><td>Botão “Falar com um especialista”</td><td class=num>3</td><td>Não</td></tr><tr><td><b>vaga</b></td><td>Saída FCI</td><td>Trilha FCI → “Estou procurando uma vaga de emprego” (fc_2)</td><td>“Este diagnóstico não é um processo seletivo”</td><td>Botão “Ver vagas abertas”</td><td class=num>11–13</td><td>Não</td></tr><tr><td><b>sem_verba</b></td><td>Saída FCI</td><td>Trilha FCI → formação (fc_1) → investe até R$ 500/mês (fi_1, fi_2, fi_3)</td><td>“Seu próximo passo agora é preparar a base para essa mudança.”</td><td>Só texto, sem botão</td><td class=num>12–14</td><td>Não</td></tr><tr><td><b>vaga_b2b</b></td><td>Saída PAC</td><td>Trilha PAC → “Estou procurando uma vaga de emprego” (pc_2)</td><td>“Este diagnóstico não é um processo seletivo”</td><td>Botão “Ver vagas abertas”</td><td class=num>16–18</td><td>Não</td></tr><tr><td><b>fci_clareza</b></td><td>FCI</td><td>Gargalo fg_1 “Não sei por onde começar”</td><td>“Você não precisa descobrir sozinho como entrar na consultoria de investimentos.”</td><td>Vídeo (oculto em rota=wbn-fci) + Agenda de call (tipo 53)</td><td class=num>16–17</td><td>Sim</td></tr><tr><td><b>fci_captacao</b></td><td>FCI</td><td>Gargalo fg_2 “Não sei como conseguir clientes”</td><td>“Seu conhecimento não é o gargalo. O próximo passo é aprender a transformá-lo em oportunidades, reuniões e primeiros clientes.”</td><td>Vídeo (oculto em rota=wbn-fci) + Agenda de call (tipo 53)</td><td class=num>17–18</td><td>Sim</td></tr><tr><td><b>fci_conversao</b></td><td>FCI</td><td>Gargalo fg_3 “Não me sinto seguro para reuniões e vender”</td><td>“Você já consegue chegar às conversas. Agora precisa aprender a transformá-las em clientes.”</td><td>Vídeo (oculto em rota=wbn-fci) + Agenda de call (tipo 53)</td><td class=num>17–18</td><td>Sim</td></tr><tr><td><b>fci_tecnica</b></td><td>FCI</td><td>Gargalo fg_4 “Falta segurança técnica” ou fg_5 “Dúvidas sobre certificações”</td><td>“Você não precisa saber tudo para começar. Precisa saber o suficiente para atuar com segurança e continuar evoluindo.”</td><td>Vídeo (oculto em rota=wbn-fci) + Agenda de call (tipo 53)</td><td class=num>17–18</td><td>Sim</td></tr><tr><td><b>fci_execucao</b></td><td>FCI</td><td>Gargalo fg_6 “Dificuldade de encontrar tempo e executar”</td><td>“Seu maior risco é deixar essa carreira sempre para depois.”</td><td>Vídeo (oculto em rota=wbn-fci) + Agenda de call (tipo 53)</td><td class=num>16–17</td><td>Sim</td></tr><tr><td><b>pac_aquisicao</b></td><td>PAC</td><td>Gargalo pg_1 “Não gero oportunidades suficientes”</td><td>“Você já sabe atender clientes. Agora precisa controlar melhor de onde vêm os próximos.”</td><td>Agenda de call (tipo 54)</td><td class=num>21–22</td><td>Sim</td></tr><tr><td><b>pac_conversao</b></td><td>PAC</td><td>Gargalo pg_2 “Dificuldade para converter” ou pg_6 “Follow-up pouco estruturado”</td><td>“Talvez seu problema não seja falta de leads. Pode haver patrimônio passando pelo seu funil sem virar cliente.”</td><td>Agenda de call (tipo 54)</td><td class=num>21–22</td><td>Sim</td></tr><tr><td><b>pac_posicionamento</b></td><td>PAC</td><td>Gargalo pg_3 “Proposta de valor fraca”</td><td>“Antes de aumentar o volume, existe uma pergunta mais importante: por que um bom investidor deveria escolher você?”</td><td>Agenda de call (tipo 54)</td><td class=num>20–21</td><td>Sim</td></tr><tr><td><b>pac_migracao</b></td><td>PAC</td><td>Gargalo pg_4 “Quero migrar para consultoria”</td><td>“Você já construiu relacionamento com clientes. Agora precisa transformar essa experiência numa carteira que seja realmente sua.”</td><td>Agenda de call (tipo 54)</td><td class=num>20–21</td><td>Sim</td></tr><tr><td><b>pac_capacidade</b></td><td>PAC</td><td>Gargalo pg_5 “Tenho demanda, pouca capacidade”</td><td>“Você conseguiu abrir a torneira. Seu próximo desafio é crescer sem transformar cada novo cliente em mais um gargalo na sua agenda.”</td><td>Agenda de call (tipo 54)</td><td class=num>21–22</td><td>Sim</td></tr><tr><td><b>pac_estrutura</b></td><td>PAC</td><td>Gargalo pg_7 “Tempo demais com operação e regulatório”</td><td>“Você não precisa fazer tudo sozinho para ser dono da sua carteira.”</td><td>Agenda de call (tipo 54)</td><td class=num>20–21</td><td>Sim</td></tr><tr><td><b>wsc_aq_cap</b></td><td>WSC</td><td>Gargalo wg_1/wg_2 leads ou canais × limitador wi_1/wi_2 capacidade ou processos</td><td>“Seu escritório precisa abrir mais oportunidades, sem fazer cada novo cliente depender do networking dos sócios.”</td><td>Vídeo + Agenda de call (tipo 55)</td><td class=num>17</td><td>Sim</td></tr><tr><td><b>wsc_aq_pes</b></td><td>WSC</td><td>Gargalo wg_1/wg_2 leads ou canais × limitador wi_3/wi_4/wi_5 time, liderança ou partnership</td><td>“Seu escritório precisa abrir mais oportunidades, sem fazer cada novo cliente depender do networking dos sócios.”</td><td>Vídeo + Agenda de call (tipo 55)</td><td class=num>17</td><td>Sim</td></tr><tr><td><b>wsc_aq_qua</b></td><td>WSC</td><td>Gargalo wg_1/wg_2 leads ou canais × limitador wi_6 qualidade do atendimento</td><td>“Seu escritório precisa abrir mais oportunidades, sem fazer cada novo cliente depender do networking dos sócios.”</td><td>Vídeo + Agenda de call (tipo 55)</td><td class=num>17</td><td>Sim</td></tr><tr><td><b>wsc_com_cap</b></td><td>WSC</td><td>Gargalo wg_3/wg_4 conversão ou time vender × limitador wi_1/wi_2 capacidade ou processos</td><td>“Seu próximo salto não é os sócios venderem mais. É fazer a empresa vender mais.”</td><td>Vídeo + Agenda de call (tipo 55)</td><td class=num>17</td><td>Sim</td></tr><tr><td><b>wsc_com_pes</b></td><td>WSC</td><td>Gargalo wg_3/wg_4 conversão ou time vender × limitador wi_3/wi_4/wi_5 time, liderança ou partnership</td><td>“Seu próximo salto não é os sócios venderem mais. É fazer a empresa vender mais.”</td><td>Vídeo + Agenda de call (tipo 55)</td><td class=num>17</td><td>Sim</td></tr><tr><td><b>wsc_com_qua</b></td><td>WSC</td><td>Gargalo wg_3/wg_4 conversão ou time vender × limitador wi_6 qualidade do atendimento</td><td>“Seu próximo salto não é os sócios venderem mais. É fazer a empresa vender mais.”</td><td>Vídeo + Agenda de call (tipo 55)</td><td class=num>17</td><td>Sim</td></tr><tr><td><b>wsc_pos_cap</b></td><td>WSC</td><td>Gargalo wg_5 oferta e posicionamento × limitador wi_1/wi_2 capacidade ou processos</td><td>“Antes de escalar aquisição, sua empresa precisa deixar claro por que o investidor deveria escolher vocês.”</td><td>Vídeo + Agenda de call (tipo 55)</td><td class=num>16</td><td>Sim</td></tr><tr><td><b>wsc_pos_pes</b></td><td>WSC</td><td>Gargalo wg_5 oferta e posicionamento × limitador wi_3/wi_4/wi_5 time, liderança ou partnership</td><td>“Antes de escalar aquisição, sua empresa precisa deixar claro por que o investidor deveria escolher vocês.”</td><td>Vídeo + Agenda de call (tipo 55)</td><td class=num>16</td><td>Sim</td></tr><tr><td><b>wsc_pos_qua</b></td><td>WSC</td><td>Gargalo wg_5 oferta e posicionamento × limitador wi_6 qualidade do atendimento</td><td>“Antes de escalar aquisição, sua empresa precisa deixar claro por que o investidor deveria escolher vocês.”</td><td>Vídeo + Agenda de call (tipo 55)</td><td class=num>16</td><td>Sim</td></tr></tbody></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Perguntas e opções</h2>
+<details><summary>Comum a todas <span class=muted>· 3 perguntas</span></summary><ol class=qs><li><b>Qual dessas situações melhor descreve você hoje?</b><ul><li><code>q1_a</code> Ainda não atuo como consultor de investimentos, mas quero começar ou migrar para essa profissão.</li><li><code>q1_b</code> Já atuo atendendo clientes em investimentos (como consultor, assessor, banker ou função semelhante) e ainda não tenho um escritório próprio.</li><li><code>q1_c</code> Já tenho meu próprio escritório de consultoria/wealth ou sou sócio de uma operação.</li><li><code>q1_d</code> Não pretendo atuar profissionalmente com consultoria de investimentos.</li></ul></li><li><b>Quantas pessoas trabalham atualmente na operação?</b><ul><li><code>wt_1</code> 1 a 3.</li><li><code>wt_2</code> 4 a 7.</li><li><code>wt_3</code> 8 a 15.</li><li><code>wt_4</code> 16 a 30.</li><li><code>wt_5</code> Mais de 30.</li></ul></li><li><b>Pensando na carteira de clientes que você atende diretamente hoje, quanto patrimônio total ela representa?</b><ul><li><code>q2_1</code> Até R$ 5 milhões</li><li><code>q2_7</code> De R$ 5 milhões a R$ 10 milhões</li><li><code>q2_8</code> De R$ 10 milhões a R$ 20 milhões</li><li><code>q2_3</code> De R$ 20 milhões a R$ 50 milhões</li><li><code>q2_4</code> De R$ 50 milhões a R$ 100 milhões</li><li><code>q2_5</code> De R$ 100 milhões a R$ 200 milhões</li><li><code>q2_6</code> Mais de R$ 200 milhões</li></ul></li></ol></details><details><summary>Trilha FCI · Construir as Raízes <span class=muted>· 8 perguntas</span></summary><ol class=qs><li><b>Qual resultado mais importa para você nos próximos 12 meses?</b><ul><li><code>fo_1</code> Fazer minha transição completa para o mercado financeiro.</li><li><code>fo_2</code> Começar em paralelo com minha profissão atual.</li><li><code>fo_3</code> Conquistar meus primeiros clientes.</li><li><code>fo_4</code> Chegar aos primeiros R$ 5 milhões sob consultoria.</li><li><code>fo_5</code> Chegar aos primeiros R$ 20 milhões sob consultoria.</li><li><code>fo_6</code> Encontrar uma boa oportunidade profissional dentro do mercado.</li></ul></li><li><b>O que você já fez para construir sua carreira como consultor?</b> <span class=tag>múltipla</span><ul><li><code>fj_1</code> Apenas estudo investimentos por conta própria.</li><li><code>fj_2</code> Já comecei ou concluí uma certificação.</li><li><code>fj_3</code> Já fiz cursos ou formações na área.</li><li><code>fj_4</code> Já conversei com potenciais clientes.</li><li><code>fj_5</code> Já atendo alguns clientes.</li><li><code>fj_6</code> Já trabalho em banco, corretora ou assessoria.</li><li><code>fj_7</code> Ainda não comecei de forma prática.</li></ul></li><li><b>Hoje, o que mais está impedindo você de avançar?</b><ul><li><code>fg_1</code> Não sei exatamente por onde começar.</li><li><code>fg_2</code> Não sei como conseguir clientes.</li><li><code>fg_3</code> Não me sinto seguro para conduzir reuniões e vender.</li><li><code>fg_4</code> Ainda não tenho segurança técnica suficiente.</li><li><code>fg_5</code> Tenho dúvidas sobre certificações e requisitos da profissão.</li><li><code>fg_6</code> Tenho dificuldade de encontrar tempo e executar.</li></ul></li><li><b>Quanto tempo por semana você consegue dedicar à construção dessa carreira nos próximos seis meses?</b><ul><li><code>fd_1</code> Menos de 3 horas.</li><li><code>fd_2</code> 3 a 5 horas.</li><li><code>fd_3</code> 5 a 10 horas.</li><li><code>fd_4</code> 10 a 20 horas.</li><li><code>fd_5</code> Mais de 20 horas / dedicação integral.</li></ul></li><li><b>O que mais te trava na hora de colocar essa mudança em prática?</b><ul><li><code>ft_1</code> Tenho receio de abandonar uma carreira/renda estável.</li><li><code>ft_2</code> Não sei se vou conseguir conquistar clientes.</li><li><code>ft_3</code> Tenho medo de começar sem dominar tudo tecnicamente.</li><li><code>ft_4</code> Não tenho tempo suficiente.</li><li><code>ft_5</code> Ainda não tenho certeza se essa profissão faz sentido para mim.</li><li><code>ft_6</code> Tenho receio de investir em formação e não ter retorno.</li></ul></li><li><b>Se você enxergar um caminho claro, quando gostaria de começar a executar essa mudança?</b><ul><li><code>fu_1</code> Agora.</li><li><code>fu_2</code> Nos próximos 30 dias.</li><li><code>fu_3</code> Nos próximos 3 meses.</li><li><code>fu_4</code> Ainda estou estudando possibilidades.</li></ul></li><li><b>Antes de seguir: o que você está buscando agora?</b><ul><li><code>fc_1</code> Quero construir minha carreira como consultor e investir na minha formação para isso</li><li><code>fc_2</code> Estou procurando uma vaga de emprego no Clube do Valor</li></ul></li><li><b>Quanto você consegue reservar por mês para investir na sua formação como consultor?</b><ul><li><code>fi_1</code> Não tenho condições de investir</li><li><code>fi_2</code> Abaixo de R$300 por mês</li><li><code>fi_3</code> Entre R$300 a R$500 por mês</li><li><code>fi_4</code> Entre R$500 a R$700 por mês</li><li><code>fi_5</code> Entre R$700 a R$1.500 por mês</li><li><code>fi_6</code> Acima de R$1.500 por mês</li></ul></li></ol></details><details><summary>Trilha PAC · Aceleração da Carteira <span class=muted>· 11 perguntas</span></summary><ol class=qs><li><b>Hoje, como você atende seus clientes?</b><ul><li><code>bm_1</code> Como assessor de investimentos, num escritório ou corretora.</li><li><code>bm_2</code> Como banker ou gerente, num banco.</li><li><code>bm_3</code> Como consultor de investimentos, pessoa física.</li><li><code>bm_4</code> Como sócio de uma consultoria (PJ).</li><li><code>bm_5</code> Outro modelo.</li></ul></li><li><b>Onde está a maior parte do patrimônio dos seus clientes hoje?</b><ul><li><code>ba_1</code> XP.</li><li><code>ba_2</code> BTG.</li><li><code>ba_3</code> Itaú, Bradesco ou outro banco.</li><li><code>ba_4</code> Outra corretora ou plataforma.</li><li><code>ba_5</code> Bem dividido entre várias instituições.</li></ul></li><li><b>Qual é a taxa média (ou ROA) da sua carteira por ano?</b><ul><li><code>bt_1</code> Até 0,5% ao ano.</li><li><code>bt_2</code> De 0,5% a 0,8% ao ano.</li><li><code>bt_3</code> De 0,8% a 1,2% ao ano.</li><li><code>bt_4</code> Acima de 1,2% ao ano.</li><li><code>bt_5</code> Não sei.</li></ul></li><li><b>O que melhor representa o seu próximo objetivo?</b><ul><li><code>po_1</code> Migrar da assessoria para a consultoria independente.</li><li><code>po_2</code> Chegar aos primeiros R$ 50 milhões.</li><li><code>po_3</code> Chegar aos R$ 100 milhões.</li><li><code>po_4</code> Chegar aos R$ 200 milhões.</li><li><code>po_5</code> Tornar minha captação muito mais previsível.</li><li><code>po_6</code> Crescer minha renda como consultor sem precisar montar um grande escritório.</li><li><code>po_7</code> Atender com independência, sem conflito nem meta de produto, em várias plataformas.</li><li><code>po_8</code> Construir um negócio meu, de longo prazo, com participação.</li></ul></li><li><b>Hoje, de onde vêm a maioria dos seus novos clientes?</b><ul><li><code>pr_1</code> Indicações espontâneas.</li><li><code>pr_2</code> Networking e relacionamento pessoal.</li><li><code>pr_3</code> Prospecção ativa / social selling.</li><li><code>pr_4</code> Conteúdo e redes sociais.</li><li><code>pr_5</code> Leads fornecidos pela instituição onde trabalho.</li><li><code>pr_6</code> Parcerias.</li><li><code>pr_7</code> Tenho mais de um canal funcionando de forma previsível.</li></ul></li><li><b>Pensando nos novos clientes dos últimos 12 meses, quanto do crescimento veio de canais que você consegue acionar de forma previsível?</b><ul><li><code>pp_1</code> Praticamente nada.</li><li><code>pp_2</code> Menos de 25%.</li><li><code>pp_3</code> Entre 25% e 50%.</li><li><code>pp_4</code> Entre 50% e 75%.</li><li><code>pp_5</code> Mais de 75%.</li></ul></li><li><b>Qual é hoje o principal gargalo que limita o crescimento da sua carteira?</b><ul><li><code>pg_1</code> Não gero oportunidades suficientes.</li><li><code>pg_2</code> Consigo reuniões, mas tenho dificuldade para converter em clientes.</li><li><code>pg_3</code> Minha proposta de valor/posicionamento ainda não é forte o suficiente.</li><li><code>pg_4</code> Quero migrar da assessoria para consultoria, mas não sei como fazer a transição.</li><li><code>pg_5</code> Tenho demanda, mas pouca capacidade para atender mais.</li><li><code>pg_6</code> Meu follow-up e minha gestão de oportunidades são pouco estruturados.</li><li><code>pg_7</code> Gasto tempo demais com operação, relatórios, faturamento e regulatório.</li></ul></li><li><b>O que você já tentou para aumentar sua captação?</b> <span class=tag>múltipla</span><ul><li><code>pt_1</code> Estruturar indicações.</li><li><code>pt_2</code> Conteúdo / redes sociais.</li><li><code>pt_3</code> Prospecção ativa / social selling.</li><li><code>pt_4</code> Parcerias.</li><li><code>pt_5</code> Tráfego pago.</li><li><code>pt_6</code> Contratei agência ou profissional de marketing.</li><li><code>pt_8</code> Ainda não fiz nada de forma estruturada.</li></ul></li><li><b>O que mais tem te impedido de resolver esse gargalo?</b><ul><li><code>pi_1</code> Não sei exatamente o que priorizar.</li><li><code>pi_2</code> Já tentei algumas coisas e não funcionaram.</li><li><code>pi_3</code> Falta tempo para estruturar.</li><li><code>pi_4</code> Falta método e processo.</li><li><code>pi_5</code> Tenho receio de investir e não gerar retorno.</li><li><code>pi_6</code> Minha estrutura/instituição atual limita o que consigo fazer.</li></ul></li><li><b>Se você encontrar um caminho que faça sentido, quando pretende acelerar esse crescimento?</b><ul><li><code>pu_1</code> Quero começar agora.</li><li><code>pu_2</code> Nos próximos 30 dias.</li><li><code>pu_3</code> Nos próximos 3 meses.</li><li><code>pu_4</code> Ainda estou estudando.</li></ul></li><li><b>Antes de seguir: o que você está buscando agora?</b><ul><li><code>pc_1</code> Já atendo clientes e quero crescer minha carteira com a estrutura do Clube do Valor B2B</li><li><code>pc_2</code> Estou procurando uma vaga de emprego no Clube do Valor</li></ul></li></ol></details><details><summary>Trilha WSC · Escalar o negócio de wealth <span class=muted>· 7 perguntas</span></summary><ol class=qs><li><b>Quanto patrimônio o escritório atende hoje?</b><ul><li><code>wa_1</code> Até R$ 50 milhões.</li><li><code>wa_2</code> R$ 50 milhões a R$ 100 milhões.</li><li><code>wa_3</code> R$ 100 milhões a R$ 250 milhões.</li><li><code>wa_4</code> R$ 250 milhões a R$ 500 milhões.</li><li><code>wa_5</code> R$ 500 milhões a R$ 1 bilhão.</li><li><code>wa_6</code> Mais de R$ 1 bilhão.</li></ul></li><li><b>Hoje, aproximadamente quanto da entrada de novos clientes ainda depende diretamente dos sócios?</b><ul><li><code>wd_1</code> Menos de 25%.</li><li><code>wd_2</code> 25% a 50%.</li><li><code>wd_3</code> 50% a 75%.</li><li><code>wd_4</code> Mais de 75%.</li><li><code>wd_5</code> Praticamente 100%.</li></ul></li><li><b>Qual é o resultado mais importante para o escritório nos próximos 12 meses?</b><ul><li><code>wo_1</code> Aumentar fortemente a captação/AUC.</li><li><code>wo_2</code> Fazer o time vender mais.</li><li><code>wo_3</code> Criar novos canais de aquisição.</li><li><code>wo_4</code> Reduzir a dependência dos sócios nas vendas.</li><li><code>wo_5</code> Aumentar capacidade de atendimento sem perder qualidade.</li><li><code>wo_6</code> Profissionalizar gestão e estrutura.</li></ul></li><li><b>Se você tivesse que escolher um único gargalo para crescer mais, qual seria?</b><ul><li><code>wg_1</code> Gerar mais leads qualificados.</li><li><code>wg_2</code> Criar novos canais de aquisição.</li><li><code>wg_3</code> Melhorar conversão comercial.</li><li><code>wg_4</code> Fazer o time captar e vender mais.</li><li><code>wg_5</code> Melhorar oferta e posicionamento.</li></ul></li><li><b>O que seu escritório já tentou para acelerar o crescimento?</b> <span class=tag>múltipla</span><ul><li><code>wte_1</code> Indicações estruturadas.</li><li><code>wte_2</code> Conteúdo.</li><li><code>wte_3</code> Tráfego pago.</li><li><code>wte_4</code> Agência de marketing.</li><li><code>wte_5</code> SDR / prospecção ativa.</li><li><code>wte_6</code> Contratação de comerciais/consultores.</li><li><code>wte_7</code> Parcerias.</li><li><code>wte_9</code> Nada ainda de forma estruturada.</li></ul></li><li><b>E olhando para dentro da empresa, qual é hoje o maior limitador?</b><ul><li><code>wi_1</code> Capacidade de atendimento.</li><li><code>wi_2</code> Processos e organização.</li><li><code>wi_3</code> Contratação e formação do time.</li><li><code>wi_4</code> Gestão e liderança.</li><li><code>wi_5</code> Partnership e retenção de talentos.</li><li><code>wi_6</code> Qualidade/consistência do atendimento.</li></ul></li><li><b>Se existir um caminho claro para atacar esses gargalos, quando você pretende começar?</b><ul><li><code>wu_1</code> Agora.</li><li><code>wu_2</code> Nos próximos 30 dias.</li><li><code>wu_3</code> Nos próximos 3 meses.</li><li><code>wu_4</code> Ainda estou estudando.</li></ul></li></ol></details>
+<p class="foot">Depois do filtro final de cada trilha vêm a tela “Seu diagnóstico está pronto” e três telas de contato: nome, WhatsApp e e-mail (com aceite do termo de consentimento).</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Pontos de atenção encontrados na lógica</h2>
+<ul class="obs">
+<li><b>Escritório pequeno nunca cai em FCI</b>Quem marca “tenho escritório” e 1 a 3 pessoas responde Q2, mas vai para PAC em qualquer faixa, até com carteira de até R$ 5 mi. Quem marca “já atendo clientes” com até R$ 10 mi vai para FCI.</li>
+<li><b>WSC não tem filtro</b>FCI filtra quem busca vaga e quem investe até R$ 500/mês, e PAC filtra quem busca vaga. Na trilha WSC, todo escritório com 4 pessoas ou mais chega à captura de contato.</li>
+<li><b>9 finais WSC, 3 títulos</b>O título muda só com o gargalo (aquisição, comercial, posicionamento). O limitador interno (capacidade, pessoas, qualidade) muda apenas o corpo do texto.</li>
+<li><b>Atalho em PAC</b>Quem marca o gargalo de operação (pg_7) vê a tela “estrutura” e pula a pergunta “O que você já tentou para aumentar sua captação?”.</li>
+<li><b>O parâmetro rota só troca a abertura</b>Os caminhos são idênticos com qualquer valor de rota. A única outra diferença: com rota=wbn-fci, os finais FCI não mostram o vídeo.</li>
+<li><b>Resíduos sem efeito</b>As regras citam a opção q2_2, que não existe mais em Q2. A regra de reserva que mandaria combinações WSC sem final para “sem oferta” nunca dispara: as 30 combinações têm final próprio.</li>
+<li><b>Eventos de medição</b>O quiz envia roadmap_lead na captura, roadmap_resultado no final e roadmap_agendou na reserva da call, com o campo produto = fci, pac ou wsc.</li>
+<li><b>Sem becos sem saída</b>Nenhuma das 2.075 combinações termina sem página final.</li>
+</ul>
+<p class="foot" style="margin-top:28px">Como foi feito: a página do quiz foi aberta num navegador e a definição que ela carrega (versão d8, lida em 10/12/2026) foi analisada. Um simulador aplicou as próprias regras de exibição do quiz a todas as combinações das perguntas que mudam o caminho. Nenhuma resposta nem contato foi enviado ao quiz. Se o formulário for editado, este mapa pode ficar desatualizado.</p>
+</div></section>
+
+<script>
+{
+const s=document.getElementById('fx');
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const B={};let out='';
+const N=(id,cx,y,w,h,txt,k='n',al='m')=>{
+  B[id]={cx,y,w,h};const ls=txt.split('\n');const lh=16;const y0=y+h/2-(ls.length-1)*lh/2+4.5;
+  const x=al==='s'?cx-w/2+12:cx;const an=al==='s'?'start':'middle';
+  out+=`<g class="${k}"><rect x="${cx-w/2}" y="${y}" width="${w}" height="${h}" rx="5"/>`+ls.map((l,i)=>`<text x="${x}" y="${y0+i*lh}" text-anchor="${an}">${esc(l)}</text>`).join('')+'</g>';
+};
+let edges='',labels='';
+const E=(pts,lab,lx,ly)=>{
+  edges+=`<polyline class="ed" points="${pts.map(p=>p.join(',')).join(' ')}" marker-end="url(#ar)"/>`;
+  if(lab){const w=lab.length*6.4+10;labels+=`<g class="lb"><rect x="${lx-w/2}" y="${ly-9}" width="${w}" height="17" rx="3"/><text x="${lx}" y="${ly+4}" text-anchor="middle">${esc(lab)}</text></g>`}
+};
+const L=(pts)=>{edges+=`<polyline class="ed" points="${pts.map(p=>p.join(',')).join(' ')}"/>`};
+const T=(x,y,t,c='hd',a='middle')=>{labels+=`<text class="${c}" x="${x}" y="${y}" text-anchor="${a}">${esc(t)}</text>`};
+
+/* topo */
+N('in',780,14,320,40,'Link do quiz · parâmetro ?rota=');
+const op=[[210,'Abertura geral\n(sem rota)'],[540,'Abertura FCI\n(rota=fci ou wbn-fci)'],[1000,'Abertura PAC\n(rota=pac)'],[1330,'Abertura WSC\n(rota=wsc)']];
+op.forEach(([cx,t],i)=>{N('o'+i,cx,92,250,50,t,'s');E([[780,54],[780,74],[cx,74],[cx,92]]);L([[cx,142],[cx,164],[780,164]]);});
+E([[780,164],[780,186]]);
+N('q1',780,186,380,48,'Q1 · Qual situação te descreve hoje?','d');
+N('so',1330,186,280,48,'Fim · Perfil investidor\n“Falar com um especialista”','x');
+E([[970,210],[1190,210]],'q1_d · não vou atuar',1080,202);
+E([[590,210],[210,210],[210,410]],'q1_a · quero começar',400,202);
+N('q2',760,290,300,48,'Q2 · Patrimônio da carteira','d');
+E([[760,234],[760,290]],'q1_b · já atendo clientes',760,262);
+N('wt',1290,290,280,48,'Quantas pessoas no time?','d');
+E([[900,234],[900,256],[1290,256],[1290,290]],'q1_c · tenho escritório',1095,256);
+E([[1150,314],[910,314]],'1 a 3 pessoas',1030,306);
+E([[610,314],[290,314],[290,410]],'até R$ 10 mi (só q1_b)',450,306);
+E([[760,338],[760,410]],'acima de R$ 10 mi, ou escritório de 1 a 3',760,374);
+E([[1290,338],[1290,410]],'4 pessoas ou mais',1290,374);
+
+/* títulos das colunas */
+T(30,400,'FCI · Construir as Raízes','col','start');
+T(590,400,'PAC · Aceleração da Carteira','col','start');
+T(1530,400,'WSC · Escalar o negócio','col','end');
+
+/* FCI */
+N('f1',210,410,300,40,'Tela · você está em “Raízes”','s');
+E([[210,450],[210,474]]);
+N('f2',210,474,300,62,'Objetivo para os próximos 12 meses\nO que já fez (múltipla escolha)','n','s');
+E([[210,536],[210,560]]);
+N('fg',210,560,300,44,'O que mais impede de avançar?','d');
+[[90,'Tela\ncaptação','fg_2','s'],[210,'Tela\nconversão','fg_3','s'],[330,'Tela\ntécnica','fg_4 · fg_5','s'],[450,'sem tela\nextra','fg_1 · fg_6','g']].forEach(([cx,t,c,k],i)=>{
+  E([[210,604],[210,620],[cx,620],[cx,652]],c,cx,638);N('fi'+i,cx,652,104,44,t,k);L([[cx,696],[cx,712],[210,712]]);});
+E([[210,712],[210,730]]);
+N('f3',210,730,300,80,'Horas por semana disponíveis\nO que mais te trava\nQuando quer começar','n','s');
+E([[210,810],[210,846]]);
+N('fc',210,846,280,44,'O que você busca agora?','d');
+N('fv',450,890,140,46,'Fim · Vagas\n“Ver vagas abertas”','x');
+E([[350,868],[450,868],[450,890]],'busca vaga',398,860);
+E([[210,890],[210,940]],'fc_1 · formação',210,915);
+N('fn',210,940,280,44,'Quanto investe por mês?','d');
+N('fsv',450,990,140,46,'Fim · Sem verba\nsó texto','x');
+E([[350,962],[450,962],[450,990]],'até R$ 500',398,954);
+E([[210,984],[210,1090]],'R$ 500 ou mais',210,1037);
+
+/* PAC */
+N('p1',760,410,300,80,'Como atende os clientes\nOnde está o patrimônio\nTaxa média (ROA)','n','s');
+E([[760,490],[760,514]]);
+N('p2',760,514,300,40,'Tela · você está em “Aceleração”','s');
+E([[760,554],[760,578]]);
+N('p3',760,578,300,80,'Próximo objetivo\nOrigem dos novos clientes\nPrevisibilidade da captação','n','s');
+E([[760,658],[760,682]]);
+N('pg',760,682,300,44,'Principal gargalo da carteira','d');
+[[584,'Tela\naquisição','pg_1','s'],[672,'Tela\nconversão','pg_2 · 6','s'],[760,'Tela\ncapacid.','pg_5','s'],[848,'sem tela\nextra','pg_3 · 4','g']].forEach(([cx,t,c,k])=>{
+  E([[760,726],[760,742],[cx,742],[cx,772]],c,cx,758);N('pi'+cx,cx,772,80,44,t,k);L([[cx,816],[cx,832],[760,832]]);});
+E([[760,726],[760,742],[936,742],[936,772]],'pg_7',936,758);
+N('pie',936,772,80,44,'Tela\nestrutura','s');
+E([[760,832],[760,850]]);
+N('p4',760,850,300,40,'O que já tentou (múltipla)');
+E([[936,816],[936,830],[982,830],[982,945],[912,945]],'pula',982,880);
+E([[760,890],[760,914]]);
+N('p5',760,914,300,62,'O que impede de resolver\nQuando pretende acelerar','n','s');
+E([[760,976],[760,996]]);
+N('pc',760,996,240,44,'O que você busca agora?','d');
+N('pv',962,1030,120,46,'Fim · Vagas\n(B2B)','x');
+E([[880,1018],[962,1018],[962,1030]],'vaga',921,1010);
+E([[760,1040],[760,1090]],'pc_1 · crescer',760,1065);
+
+/* WSC */
+N('w1',1290,410,300,40,'Tela · você está em “Escala”','s');
+E([[1290,450],[1290,474]]);
+N('w2',1290,474,300,80,'Patrimônio do escritório\nDependência dos sócios\nObjetivo para 12 meses','n','s');
+E([[1290,554],[1290,578]]);
+N('wg',1290,578,300,44,'Gargalo único para crescer','d');
+[[1140,'Tela\naquisição','wg_1 · wg_2','s'],[1290,'Tela\ncomercial','wg_3 · wg_4','s'],[1440,'sem tela\nextra','wg_5','g']].forEach(([cx,t,c,k])=>{
+  E([[1290,622],[1290,638],[cx,638],[cx,668]],c,cx,654);N('wi'+cx,cx,668,124,44,t,k);L([[cx,712],[cx,728],[1290,728]]);});
+E([[1290,728],[1290,746]]);
+N('w3',1290,746,300,40,'O que já tentou (múltipla)');
+E([[1290,786],[1290,810]]);
+N('wn',1290,810,300,44,'Maior limitador interno','d');
+E([[1290,854],[1290,878]]);
+N('w4',1290,878,300,40,'Quando pretende começar');
+E([[1290,918],[1290,1090]],'sem filtro de saída',1290,1004);
+
+/* base comum */
+const fin=[[210,'fci_garg'],[760,'pac_garg'],[1290,'wsc_garg × wsc_interno']];
+fin.forEach(([cx,r])=>{
+  N('pre'+cx,cx,1090,300,40,'Tela · “Seu diagnóstico está pronto”','s');
+  E([[cx,1130],[cx,1150]]);
+  N('cap'+cx,cx,1150,300,50,'Nome → WhatsApp → E-mail\n+ aceite do termo','c');
+  E([[cx,1200],[cx,1222]]);
+  N('r'+cx,cx,1222,300,40,'Final escolhido por '+r,'d');
+});
+const list=(cx,items,note)=>{
+  const sx=cx-130;let y=1290;L([[sx,1262],[sx,1290+ (items.length-1)*42+17]]);
+  items.forEach(([c,t])=>{E([[sx,y+17],[sx+28,y+17]]);N('e'+cx+y,cx+14,y,272,34,c+'  →  '+t,'e','s');y+=42;});
+  T(cx-136,y+12,note,'note','start');
+};
+list(210,[['fg_1','Clareza'],['fg_2','Captação'],['fg_3','Conversão'],['fg_4 · fg_5','Técnica'],['fg_6','Execução']],'Cada final: vídeo (oculto em wbn-fci) + agenda tipo 53');
+list(760,[['pg_1','Aquisição'],['pg_2 · pg_6','Conversão'],['pg_3','Posicionamento'],['pg_4','Migração'],['pg_5','Capacidade'],['pg_7','Estrutura']],'Cada final: agenda tipo 54, sem vídeo');
+/* matriz WSC */
+const gx=1096,cw=112,gy=1290;
+E([[1290,1262],[1290,1290]]);
+T(gx+50,gy+20,'gargalo ↓  limitador →','note','middle');
+const cols=[['Capacidade','wi_1 · wi_2'],['Pessoas','wi_3 · 4 · 5'],['Qualidade','wi_6']];
+const rws=[['Aquisição','wg_1 · wg_2'],['Comercial','wg_3 · wg_4'],['Posicion.','wg_5']];
+cols.forEach(([a,b],i)=>{T(gx+100+cw*i+cw/2,gy+14,a,'hd');T(gx+100+cw*i+cw/2,gy+29,b,'note');});
+rws.forEach(([a,b],j)=>{const y=gy+40+j*44;T(gx+4,y+17,a,'hd','start');T(gx+4,y+32,b,'note','start');
+  cols.forEach((c,i)=>N('m'+i+j,gx+100+cw*i+cw/2,y,cw-8,36,['aq','com','pos'][j]+'_'+['cap','pes','qua'][i],'e'));});
+T(gx,gy+40+3*44+16,'9 finais: vídeo + agenda tipo 55','note','start');
+
+s.innerHTML=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>`+edges+out+labels;
+s.style.color='var(--ink)';
+}
+</script>
+</body>
+</html>
